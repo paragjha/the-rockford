@@ -113,17 +113,17 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
           />
 
           {/* Overlay Caption */}
-          <div className="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.16em] text-white/65">
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-white/65">
                 {reel.location} · {reel.category}
               </p>
-              <h3 className="mt-1 font-tight font-semibold text-[22px] md:text-[28px] tracking-[-0.03em]">
+              <h3 className="mt-1 font-tight font-semibold text-[18px] sm:text-[22px] md:text-[28px] tracking-[-0.03em] leading-[1.1]">
                 {reel.title}
               </h3>
-              <p className="mt-1 text-[13px] text-white/65">{reel.caption}</p>
+              <p className="mt-1 text-[12px] sm:text-[13px] text-white/65 hidden sm:block">{reel.caption}</p>
             </div>
-            <span className="text-[12px] tabular-nums tracking-[0.1em] text-white/65">
+            <span className="text-[11px] sm:text-[12px] tabular-nums tracking-[0.1em] text-white/65 shrink-0">
               {reel.duration} · 24 FPS
             </span>
           </div>

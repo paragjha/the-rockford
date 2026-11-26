@@ -27,7 +27,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
             <p className="text-[13px] font-medium tracking-[-0.02em] text-white/45 mb-5">
               (Selected Work)
             </p>
-            <h2 className="font-tight font-semibold text-[34px] sm:text-[46px] lg:text-[56px] leading-[1.02] tracking-[-0.03em] text-white/90 max-w-[16ch]">
+            <h2 className="font-tight font-semibold text-[30px] sm:text-[46px] lg:text-[56px] leading-[1.03] tracking-[-0.03em] text-white/90 max-w-[16ch]">
               We choreograph the room, not just the steps.
             </h2>
           </div>
@@ -181,16 +181,16 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                       The night
                     </p>
                   </div>
-                  <div className="md:col-span-7 grid grid-cols-2 gap-x-8">
+                  <div className="md:col-span-7 grid grid-cols-2 gap-x-5 sm:gap-x-8">
                     {project.metrics.map((metric) => (
                       <div
                         key={metric.label}
-                        className="border-b border-white/10 py-5"
+                        className="border-b border-white/10 py-4 sm:py-5"
                       >
-                        <div className="font-tight font-semibold text-[32px] md:text-[42px] leading-[0.9] tracking-[-0.06em] text-white">
+                        <div className="font-tight font-semibold text-[28px] sm:text-[36px] md:text-[42px] leading-[0.95] tracking-[-0.05em] text-white">
                           {metric.value}
                         </div>
-                        <div className="mt-2.5 text-[13px] md:text-[14px] tracking-[-0.03em] text-[#6b6b6b]">
+                        <div className="mt-2 text-[12.5px] sm:text-[14px] tracking-[-0.02em] text-[#6b6b6b]">
                           {metric.label}
                         </div>
                       </div>

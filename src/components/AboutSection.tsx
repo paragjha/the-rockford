@@ -59,7 +59,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
 
           {/* Word-by-word scroll-scrubbed manifesto (exact baseline.agency signature) */}
           <div ref={manifestoRef} className="mt-4 md:-mt-5">
-            <p className="font-tight font-semibold text-[30px] sm:text-[42px] lg:text-[54px] xl:text-[62px] leading-[1.12] tracking-[-0.03em]">
+            <p className="font-tight font-semibold text-[26px] sm:text-[42px] lg:text-[54px] xl:text-[62px] leading-[1.15] sm:leading-[1.12] tracking-[-0.03em]">
               <span
                 aria-hidden="true"
                 className="hidden md:inline-block float-left w-[36%] h-[0.9em]"
@@ -113,13 +113,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
             </div>
 
             {/* Clean 3-column KPI strip (no fancy serif — crisp Inter Tight) */}
-            <div className="mt-12 md:mt-16 pt-8 border-t border-black/10 grid grid-cols-3 gap-6 max-w-[780px]">
+            <div className="mt-10 sm:mt-12 md:mt-16 pt-7 sm:pt-8 border-t border-black/10 grid grid-cols-3 gap-3 sm:gap-6 max-w-[780px]">
               {STUDIO_STATS.map((stat) => (
                 <div key={stat.label}>
-                  <div className="font-tight font-semibold text-[28px] sm:text-[36px] md:text-[42px] leading-[0.95] tracking-[-0.05em] text-[#101010]">
+                  <div className="font-tight font-semibold text-[24px] sm:text-[36px] md:text-[42px] leading-[0.95] tracking-[-0.04em] text-[#101010]">
                     {stat.value}
                   </div>
-                  <div className="mt-2 text-[12px] sm:text-[13px] md:text-[14px] tracking-[-0.02em] text-black/50">
+                  <div className="mt-1.5 sm:mt-2 text-[11.5px] sm:text-[13px] md:text-[14px] leading-[1.3] tracking-[-0.02em] text-black/50">
                     {stat.label}
                   </div>
                 </div>

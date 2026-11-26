@@ -21,7 +21,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking 
             <p className="text-[13px] font-medium tracking-[-0.02em] text-black/40 mb-4">
               (Services)
             </p>
-            <h2 className="font-tight font-semibold text-[36px] sm:text-[48px] md:text-[56px] leading-[0.98] tracking-[-0.03em] text-[#101010]">
+            <h2 className="font-tight font-semibold text-[32px] sm:text-[48px] md:text-[56px] leading-[0.98] tracking-[-0.03em] text-[#101010]">
               Three ways we move the room.
             </h2>
           </div>

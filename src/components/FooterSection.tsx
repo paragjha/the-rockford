@@ -87,9 +87,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenBooking }) =
 
       {/* Main Footer Grid (directly matches screenshot 3 layout & hover inversion) */}
       <div className="mx-auto w-full px-[var(--edge)] pt-12 md:pt-16 pb-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8">
           {/* Navigation Column */}
-          <div className="lg:col-span-4 grid grid-cols-[120px_1fr] gap-4 items-start">
+          <div className="lg:col-span-4 grid grid-cols-[96px_1fr] sm:grid-cols-[120px_1fr] gap-4 items-start">
             <span className="text-[14px] font-medium tracking-[-0.03em] text-white/85">
               navigation
             </span>
@@ -122,7 +122,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenBooking }) =
           </div>
 
           {/* Socials Column */}
-          <div className="lg:col-span-4 grid grid-cols-[120px_1fr] gap-4 items-start">
+          <div className="lg:col-span-4 grid grid-cols-[96px_1fr] sm:grid-cols-[120px_1fr] gap-4 items-start">
             <span className="text-[14px] font-medium tracking-[-0.03em] text-white/85">
               socials
             </span>
@@ -160,7 +160,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenBooking }) =
           </div>
 
           {/* Studio / Address Column */}
-          <div className="lg:col-span-4 grid grid-cols-[120px_1fr] gap-4 items-start">
+          <div className="lg:col-span-4 grid grid-cols-[96px_1fr] sm:grid-cols-[120px_1fr] gap-4 items-start">
             <span className="text-[14px] font-medium tracking-[-0.03em] text-white/85">
               studio
             </span>
@@ -214,11 +214,11 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenBooking }) =
           {/* Giant Cropped Typographic Brand Mark matching screenshot 3 ("Baseline / [bar] / Studio") */}
           <div className="lg:col-span-7 flex flex-col items-start lg:items-end select-none pointer-events-none">
             <div className="w-full max-w-[540px]">
-              <div className="font-tight font-semibold text-[54px] sm:text-[78px] md:text-[96px] leading-[0.86] tracking-[-0.05em] text-white/80">
+              <div className="font-tight font-semibold text-[46px] sm:text-[78px] md:text-[96px] leading-[0.86] tracking-[-0.05em] text-white/80">
                 Rockford
               </div>
-              <div className="my-3 md:my-4 h-[22px] sm:h-[30px] md:h-[38px] w-full bg-[#bcbcbc]" />
-              <div className="font-tight font-semibold text-[54px] sm:text-[78px] md:text-[96px] leading-[0.86] tracking-[-0.05em] text-white/80">
+              <div className="my-2.5 sm:my-3 md:my-4 h-[18px] sm:h-[30px] md:h-[38px] w-full bg-[#bcbcbc]" />
+              <div className="font-tight font-semibold text-[46px] sm:text-[78px] md:text-[96px] leading-[0.86] tracking-[-0.05em] text-white/80">
                 Studio
               </div>
             </div>

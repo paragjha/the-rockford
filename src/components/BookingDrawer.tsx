@@ -225,12 +225,12 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
         }}
       >
         {/* Drawer Header matching screenshot 3 */}
-        <div className="px-5 py-4 border-b border-black/10 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-4">
-            <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-[#101010]">
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-black/10 flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+            <h2 className="text-[14px] sm:text-[15px] font-semibold tracking-[-0.02em] text-[#101010] whitespace-nowrap">
               Book a call
             </h2>
-            <div className="inline-flex items-center rounded-md bg-[#f3f3f3] p-0.5 text-[12px] font-medium">
+            <div className="inline-flex items-center rounded-md bg-[#f3f3f3] p-0.5 text-[11.5px] sm:text-[12px] font-medium">
               <button
                 type="button"
                 onClick={() => {
@@ -238,7 +238,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                   resetDrawerFlow();
                 }}
                 data-cursor-grow="true"
-                className={`px-2.5 py-1 rounded-[5px] transition-colors ${
+                className={`px-2 sm:px-2.5 py-1 rounded-[5px] transition-colors ${
                   tab === 'schedule'
                     ? 'bg-white text-[#101010] shadow-xs'
                     : 'text-black/50 hover:text-[#101010]'
@@ -250,7 +250,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                 type="button"
                 onClick={() => setTab('message')}
                 data-cursor-grow="true"
-                className={`px-2.5 py-1 rounded-[5px] transition-colors ${
+                className={`px-2 sm:px-2.5 py-1 rounded-[5px] transition-colors ${
                   tab === 'message'
                     ? 'bg-white text-[#101010] shadow-xs'
                     : 'text-black/50 hover:text-[#101010]'
@@ -266,14 +266,14 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
             onClick={onClose}
             aria-label="Close drawer"
             data-cursor-grow="true"
-            className="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center text-black/75 hover:bg-black/5 transition-colors"
+            className="w-8 h-8 shrink-0 rounded-full border border-black/15 flex items-center justify-center text-black/75 hover:bg-black/5 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Scrollable Drawer Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-6">
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-6">
           {tab === 'schedule' ? (
             <>
               {/* Host Profile Header (exact Cal.com layout from screenshot 3) */}
@@ -484,7 +484,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                       value={coupleNames}
                       onChange={(e) => setCoupleNames(e.target.value)}
                       placeholder="e.g. Ananya & Rohan"
-                      className="w-full px-3.5 py-2.5 border border-black/15 text-[14px] focus:outline-none focus:border-black"
+                      className="w-full px-3.5 py-2.5 border border-black/15 text-[16px] sm:text-[14px] focus:outline-none focus:border-black"
                     />
                   </div>
 
@@ -498,7 +498,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full px-3.5 py-2.5 border border-black/15 text-[14px] focus:outline-none focus:border-black"
+                      className="w-full px-3.5 py-2.5 border border-black/15 text-[16px] sm:text-[14px] focus:outline-none focus:border-black"
                     />
                   </div>
 
@@ -511,7 +511,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                       value={weddingCity}
                       onChange={(e) => setWeddingCity(e.target.value)}
                       placeholder="e.g. February 2027 · Udaipur"
-                      className="w-full px-3.5 py-2.5 border border-black/15 text-[14px] focus:outline-none focus:border-black"
+                      className="w-full px-3.5 py-2.5 border border-black/15 text-[16px] sm:text-[14px] focus:outline-none focus:border-black"
                     />
                   </div>
 
@@ -524,7 +524,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Events you're planning, number of performances, or songs you love..."
-                      className="w-full px-3.5 py-2.5 border border-black/15 text-[14px] focus:outline-none focus:border-black resize-none"
+                      className="w-full px-3.5 py-2.5 border border-black/15 text-[16px] sm:text-[14px] focus:outline-none focus:border-black resize-none"
                     />
                   </div>
 
@@ -614,7 +614,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                       value={coupleNames}
                       onChange={(e) => setCoupleNames(e.target.value)}
                       placeholder="e.g. Meera & Kabir"
-                      className="w-full px-3.5 py-2.5 border border-black/15 text-[14px] focus:outline-none focus:border-black"
+                      className="w-full px-3.5 py-2.5 border border-black/15 text-[16px] sm:text-[14px] focus:outline-none focus:border-black"
                     />
                   </div>
 
@@ -629,7 +629,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full px-3.5 py-2.5 border border-black/15 text-[14px] focus:outline-none focus:border-black"
+                        className="w-full px-3.5 py-2.5 border border-black/15 text-[16px] sm:text-[14px] focus:outline-none focus:border-black"
                       />
                     </div>
                     <div>
@@ -641,7 +641,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                         value={weddingCity}
                         onChange={(e) => setWeddingCity(e.target.value)}
                         placeholder="Dec 2026 · Jaipur"
-                        className="w-full px-3.5 py-2.5 border border-black/15 text-[14px] focus:outline-none focus:border-black"
+                        className="w-full px-3.5 py-2.5 border border-black/15 text-[16px] sm:text-[14px] focus:outline-none focus:border-black"
                       />
                     </div>
                   </div>
@@ -681,7 +681,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Share your events, music vibe, or how many family performances you're planning..."
-                      className="w-full px-3.5 py-2.5 border border-black/15 text-[14px] focus:outline-none focus:border-black resize-none"
+                      className="w-full px-3.5 py-2.5 border border-black/15 text-[16px] sm:text-[14px] focus:outline-none focus:border-black resize-none"
                     />
                   </div>
 

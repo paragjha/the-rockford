@@ -112,7 +112,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="top"
-      className="surface-dark relative w-full h-[100svh] min-h-[640px] max-h-[1080px] overflow-hidden bg-[#0c0b0a] text-white select-none"
+      className="surface-dark relative w-full h-[100svh] min-h-[600px] max-h-[1080px] overflow-hidden bg-[#0c0b0a] text-white select-none"
     >
       {/* Full-bleed A24 35mm Cinema Reel Stack */}
       <div className="absolute inset-0">
@@ -167,12 +167,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       />
 
       {/* Bottom Foreground Content — Matches Reference Composition with Clean Non-Fancy Typography */}
-      <div className="relative z-[5] h-full flex flex-col justify-end px-[var(--edge)] pb-8 md:pb-11">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div className="relative z-[5] h-full flex flex-col justify-end px-[var(--edge)] pt-24 pb-7 sm:pb-9 md:pb-11">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8">
           {/* Bottom-Left Editorial Headline & Reel Counter */}
           <div className="max-w-[540px]">
             {/* Minimal cinema reel tag */}
-            <div className="mb-4 inline-flex items-center gap-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-white/75">
+            <div className="mb-3 sm:mb-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[10.5px] sm:text-[11px] font-medium tracking-[0.15em] uppercase text-white/75">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-white/85" />
               <span>{current.location}</span>
               <span className="text-white/35">/</span>
@@ -180,7 +180,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Clean Neo-Grotesque Headline (NO fancy/serif/script fonts) */}
-            <h1 className="font-tight font-semibold tracking-[-0.04em] leading-[0.94] text-[42px] sm:text-[56px] md:text-[68px] text-white">
+            <h1 className="font-tight font-semibold tracking-[-0.04em] leading-[0.95] text-[38px] sm:text-[56px] md:text-[68px] text-white">
               <span className="block overflow-hidden pb-1">
                 <span className={`reveal-line ${mounted ? 'is-visible' : ''}`}>
                   Dance for
@@ -197,16 +197,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </h1>
 
             {/* Crisp horizontal divider rule matching reference */}
-            <div className="mt-5 mb-4 w-12 h-[1.5px] bg-white/80" />
+            <div className="mt-4 sm:mt-5 mb-3.5 sm:mb-4 w-10 sm:w-12 h-[1.5px] bg-white/80" />
 
             {/* Uppercase tracked subtitle matching reference */}
-            <p className="text-[11px] md:text-[12px] font-medium tracking-[0.16em] leading-[1.65] uppercase text-white/85 max-w-[430px]">
+            <p className="text-[10.5px] sm:text-[11.5px] md:text-[12px] font-medium tracking-[0.14em] sm:tracking-[0.16em] leading-[1.6] uppercase text-white/85 max-w-[360px] sm:max-w-[430px]">
               WEDDING CHOREOGRAPHY, PERFORMANCES AND DANCE EXPERIENCES FOR MODERN COUPLES
             </p>
 
             {/* Interactive Reel Counter: 01 / 04 + clickable reel scrubbers */}
-            <div className="mt-6 flex items-center gap-4">
-              <span className="text-[12px] font-medium tracking-[0.12em] tabular-nums text-white/90">
+            <div className="mt-5 sm:mt-6 flex items-center gap-3 sm:gap-4">
+              <span className="text-[11.5px] sm:text-[12px] font-medium tracking-[0.12em] tabular-nums text-white/90 shrink-0">
                 {current.index} / 0{HERO_REELS.length}
               </span>
               <div className="flex items-center gap-1.5">
@@ -220,9 +220,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       setProgress(0);
                     }}
                     data-cursor-grow="true"
-                    className="group py-2 flex items-center"
+                    className="group py-2.5 flex items-center"
                   >
-                    <span className="relative block h-[2px] w-7 md:w-10 bg-white/25 overflow-hidden">
+                    <span className="relative block h-[2px] w-6 sm:w-8 md:w-10 bg-white/25 overflow-hidden">
                       <span
                         className="absolute inset-y-0 left-0 bg-white transition-none"
                         style={{
@@ -245,25 +245,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* Bottom-Right Watch Our Work CTA + Play/Pause & Mute Controls */}
-          <div className="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-end gap-5">
+          <div className="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-end gap-3 sm:gap-5 pt-1 md:pt-0">
             <SlitButton
               variant="outline-light"
               size="md"
               icon="play"
               onClick={() => onOpenShowreel(activeReel)}
-              className="uppercase tracking-[0.14em] text-[11px] md:text-[12px]"
+              className="uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[10.5px] sm:text-[12px]"
             >
               WATCH OUR WORK
             </SlitButton>
 
             {/* Cinema Playback & Sound Controls matching reference bottom-right */}
-            <div className="flex items-center gap-4 text-white/85">
+            <div className="flex items-center gap-2.5 sm:gap-4 text-white/85">
               <button
                 type="button"
                 onClick={() => setIsPlaying((p) => !p)}
                 aria-label={isPlaying ? 'Pause cinema reel' : 'Play cinema reel'}
                 data-cursor-grow="true"
-                className="w-8 h-8 flex items-center justify-center border border-white/20 hover:border-white/70 hover:bg-white/10 transition-colors"
+                className="w-10 h-10 md:w-8 md:h-8 flex items-center justify-center border border-white/25 hover:border-white/70 hover:bg-white/10 transition-colors"
               >
                 {isPlaying ? (
                   <Pause className="w-3.5 h-3.5 fill-current" />
@@ -277,7 +277,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={toggleSound}
                 aria-label={isMuted ? 'Unmute ambient score' : 'Mute ambient score'}
                 data-cursor-grow="true"
-                className="w-8 h-8 flex items-center justify-center border border-white/20 hover:border-white/70 hover:bg-white/10 transition-colors"
+                className="w-10 h-10 md:w-8 md:h-8 flex items-center justify-center border border-white/25 hover:border-white/70 hover:bg-white/10 transition-colors"
               >
                 {isMuted ? (
                   <VolumeX className="w-3.5 h-3.5" />
