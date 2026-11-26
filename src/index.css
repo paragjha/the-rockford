@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+:root {
+  --u: calc(100vw / 1728);
+  --edge: clamp(17px, calc(14.5px + 0.665vw), 26px);
+  --gap: clamp(16px, calc(13.2px + 0.739vw), 26px);
+  --space-row: clamp(48px, calc(34.7px + 3.548vw), 96px);
+  --space-section: clamp(88px, calc(64px + 5.2vw), 160px);
+
+  --bg-dark: #101010;
+  --bg-dark-alt: #131313;
+  --bg-light: #ffffff;
+  --bg-subtle: #f6f6f6;
+  --neutral-btn: #e0e0e0;
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-light: rgba(0, 0, 0, 0.1);
+  --muted-dark: #6b6b6b;
+  --muted-light: rgba(0, 0, 0, 0.42);
+
+  --ease-baseline: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-drawer: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    background-color: #101010;
+    color: #ffffff;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    margin: 0;
+  }
+}
+
+.font-tight {
+  font-family: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Contextual selection polarity (baseline.agency signature) */
+.surface-dark ::selection,
+.surface-dark::selection {
+  background: #ffffff;
+  color: #101010;
+}
+
+.surface-light ::selection,
+.surface-light::selection {
+  background: #101010;
+  color: #ffffff;
+}
+
+/* Hide native cursor on desktop fine pointers when custom cursor is active */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  body.has-custom-cursor [role="dialog"],
+  body.has-custom-cursor [role="dialog"] * {
+    cursor: auto !important;
+  }
+
+  body.has-custom-cursor [role="dialog"] button,
+  body.has-custom-cursor [role="dialog"] a,
+  body.has-custom-cursor [role="dialog"] select {
+    cursor: pointer !important;
+  }
+}
+
+/* =========================================================
+   BASELINE.AGENCY SLIT-REVEAL DUAL-LAYER BUTTON
+   ========================================================= */
+.slit-btn {
+  position: relative;
+  display: inline-grid;
+  grid-template-areas: "stack";
+  align-items: center;
+  justify-items: center;
+  overflow: hidden;
+  border-radius: 0;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  text-decoration: none;
+  user-select: none;
+  transition: border-color 0.35s var(--ease-baseline);
+}
+
+.slit-btn > .slit-layer {
+  grid-area: stack;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  width: 100%;
+  height: 100%;
+  white-space: nowrap;
+  transition:
+    transform 0.45s var(--ease-baseline),
+    clip-path 0.45s var(--ease-baseline);
+}
+
+.slit-btn > .slit-layer-base {
+  transform: scale(1);
+}
+
+.slit-btn > .slit-layer-reveal {
+  clip-path: polygon(-1px 50%, calc(100% + 1px) 50%, calc(100% + 1px) 50%, -1px 50%);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.slit-btn:hover > .slit-layer-base,
+.slit-btn:focus-visible > .slit-layer-base {
+  transform: scale(0.94);
+}
+
+.slit-btn:hover > .slit-layer-reveal,
+.slit-btn:focus-visible > .slit-layer-reveal {
+  clip-path: polygon(-1px -1px, calc(100% + 1px) -1px, calc(100% + 1px) calc(100% + 1px), -1px calc(100% + 1px));
+  transform: scale(1);
+}
+
+/* =========================================================
+   BASELINE.AGENCY FOOTER LINK INVERSION
+   ========================================================= */
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  opacity: 0.5;
+  padding: 0.06em 0;
+  letter-spacing: -0.04em;
+  line-height: 1.38;
+  text-decoration: none;
+  transition:
+    opacity 0.45s var(--ease-baseline),
+    background-color 0.45s var(--ease-baseline),
+    color 0.45s var(--ease-baseline),
+    padding 0.45s var(--ease-baseline);
+}
+
+.footer-link .footer-arrow {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  width: 0;
+  opacity: 0;
+  margin-left: 0;
+  transition:
+    width 0.45s var(--ease-baseline),
+    opacity 0.45s var(--ease-baseline),
+    margin-left 0.45s var(--ease-baseline);
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  opacity: 1;
+  background-color: #ffffff;
+  color: #000000;
+  padding: 0.06em 0.42em 0.06em 0.48em;
+}
+
+.footer-link:hover .footer-arrow,
+.footer-link:focus-visible .footer-arrow {
+  width: 0.85em;
+  opacity: 1;
+  margin-left: 0.25em;
+}
+
+/* =========================================================
+   ANIMATED 35MM FILM GRAIN (baseline.agency + A24)
+   ========================================================= */
+@keyframes grain-jump {
+  0% {
+    transform: translate(0, 0) scaleX(1) scaleY(1);
+  }
+  20% {
+    transform: translate(-3%, 2%) scaleX(-1) scaleY(1);
+  }
+  40% {
+    transform: translate(2%, -3%) scaleX(1) scaleY(-1);
+  }
+  60% {
+    transform: translate(-2%, -2%) scaleX(-1) scaleY(-1);
+  }
+  80% {
+    transform: translate(3%, 2%) scaleX(1) scaleY(1);
+  }
+  100% {
+    transform: translate(0, 0) scaleX(-1) scaleY(1);
+  }
+}
+
+.grain-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.042;
+  mix-blend-mode: overlay;
+}
+
+.grain-texture {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  animation: grain-jump 0.5s steps(1, end) infinite;
+}
+
+/* =========================================================
+   A24 CINEMA HERO REEL MOTION
+   ========================================================= */
+@keyframes cinema-drift-a {
+  0% {
+    transform: scale(1.07) translate3d(-1.2%, 0.6%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(1.0%, -0.6%, 0);
+  }
+}
+
+@keyframes cinema-drift-b {
+  0% {
+    transform: scale(1.0) translate3d(1.1%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.1%, 0.7%, 0);
+  }
+}
+
+.cinema-reel-active-even {
+  animation: cinema-drift-a 11s ease-out forwards;
+}
+
+.cinema-reel-active-odd {
+  animation: cinema-drift-b 11s ease-out forwards;
+}
+
+.cinema-reel-paused {
+  animation-play-state: paused !important;
+}
+
+/* Masked line-rise reveal (baseline.agency signature) */
+.reveal-line {
+  display: inline-block;
+  transform: translateY(112%);
+  opacity: 0;
+  transition:
+    transform 0.95s var(--ease-baseline),
+    opacity 0.7s var(--ease-baseline);
+}
+
+.reveal-line.is-visible {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Footer SVG signature draw-in */
+.signature-stroke {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 1.8s var(--ease-baseline);
+}
+
+.signature-stroke.is-drawn {
+  stroke-dashoffset: 0;
+}
+
+/* Slide-in right drawer transition */
+.booking-drawer-panel {
+  transition: transform 0.6s var(--ease-drawer);
+}
+
+.booking-drawer-backdrop {
+  transition: opacity 0.4s ease;
+}
+
+/* Subtle horizontal scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eq-bar 0.75s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eq-bar 0.55s ease-in-out infinite 0.15s;
+}
+.eq-bar-3 {
+  animation: eq-bar 0.85s ease-in-out infinite 0.3s;
+}
